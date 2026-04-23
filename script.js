@@ -73,10 +73,43 @@
 //   console.log("Boa Noite")
 // }
 
-let numero = 10;
+//let numero = 10;
 
-if (numero % 2 == 0) {
-  console.log("É par");
-} else {
-  console.log("É ímpar");
+//if (numero % 2 == 0) {
+ // console.log("É par");
+//} else {
+//  console.log("É ímpar");
+//}
+
+//LISTA DE TAREFAS
+const input = document.querySelector(".minhaTarefa");
+const button = document.querySelector(".add.btn");
+const list = document.querySelector(".tarefas");
+
+button.addEventListener("click", addTask);
+
+function addTask() {
+  const taskText = input.value.trim();
+
+  if (taskText === "") return;
+
+  const li = document.createElement("li");
+
+  li.innerHTML = `
+    <span class="task-text">${taskText}</span>
+    <button class="remove-btn">X</button>
+  `;
+
+  // marcar como concluída
+  li.querySelector(".task-text").addEventListener("click", () => {
+    li.classList.toggle("completed");
+  });
+
+  // remover tarefa
+  li.querySelector(".remove-btn").addEventListener("click", () => {
+    li.remove();
+  });
+
+  list.appendChild(li);
+  input.value = "";
 }
