@@ -83,7 +83,7 @@
 
 //LISTA DE TAREFAS
 const input = document.querySelector(".minhaTarefa");
-const button = document.querySelector(".add.btn");
+const button = document.querySelector(".add-btn");
 const list = document.querySelector(".tarefas");
 
 button.addEventListener("click", addTask);
